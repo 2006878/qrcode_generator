@@ -1,6 +1,8 @@
 [server]
 # Tamanho máximo de upload (MB). O logo é limitado a 5 MB também no código.
 maxUploadSize = 5
+# Serve a pasta static/ em /app/static/ (usado pelo ícone da aba).
+enableStaticServing = true
 
 [theme]
 base = "light"

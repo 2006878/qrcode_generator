@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import streamlit as st
 
 import qr_utils as qu
@@ -14,7 +12,8 @@ SITE_PROJETO = "https://pontosdevo.com.br"
 # ------------------------------------------------------------------
 st.set_page_config(
     page_title="Gerador de QR Code",
-    page_icon=str(Path(__file__).parent / "assets" / "favicon.png"),
+    # Endereço fixo (pasta static/), mais confiável no Safari do que o arquivo local
+    page_icon="/app/static/favicon.png",
     layout="wide",
 )
 
