@@ -20,6 +20,14 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+        /* Esconde o cabeçalho, o menu de desenvolvedor e o rodapé padrão do Streamlit */
+        header[data-testid="stHeader"],
+        [data-testid="stToolbar"],
+        [data-testid="stDecoration"],
+        [data-testid="stStatusWidget"],
+        #MainMenu,
+        footer { display: none !important; visibility: hidden !important; }
+
         .block-container { max-width: 1120px; padding-top: 2.5rem; padding-bottom: 3rem; }
 
         /* Cabeçalho */
@@ -50,7 +58,7 @@ st.markdown(
 
         /* Pré-visualização acompanha a rolagem no desktop */
         @media (min-width: 992px) {
-            .st-key-card_preview { position: sticky; top: 4.5rem; }
+            .st-key-card_preview { position: sticky; top: 1.5rem; }
         }
 
         .preview-vazio {
@@ -77,6 +85,13 @@ st.markdown(
             font-size: .9rem; color: #4B5563; text-align: center;
         }
         .apoio strong { color: #4F46E5; }
+        /* Rodapé próprio */
+        .rodape {
+            margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #E5E7EB;
+            text-align: center; font-size: .85rem; color: #6B7280;
+        }
+        .rodape a { color: #4F46E5; font-weight: 600; text-decoration: none; }
+        .rodape a:hover { text-decoration: underline; }
         .destino {
             font-size: .85rem; color: #4B5563; text-align: center;
             word-break: break-all; margin: .5rem 0 .25rem;
@@ -371,3 +386,14 @@ def renderizar_preview() -> None:
 with col_preview:
     with st.container(border=True, key="card_preview"):
         renderizar_preview()
+
+
+# ------------------------------------------------------------------
+# Rodapé
+# ------------------------------------------------------------------
+st.markdown(
+    "<div class='rodape'>Feito com carinho 💜 por "
+    "<a href='https://www.mundodosdados.com.br' target='_blank' rel='noopener'>"
+    "Mundo dos Dados</a></div>",
+    unsafe_allow_html=True,
+)

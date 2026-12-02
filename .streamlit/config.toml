@@ -11,3 +11,7 @@ backgroundColor = "#F6F7FB"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#111827"
 baseRadius = "large"
+
+[client]
+# Esconde as opções de desenvolvedor do menu (Rerun, Settings, Deploy etc.)
+toolbarMode = "minimal"
