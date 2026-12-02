@@ -1,13 +1,20 @@
+from pathlib import Path
+
 import streamlit as st
 
 import qr_utils as qu
+
+# Contribuição opcional, revertida para o projeto Pontos de Vó.
+# Deixe LINK_APOIO vazio para esconder o botão.
+LINK_APOIO = "https://checkout.infinitepay.io/pontosdevo/NoHsjFB5PX"
+SITE_PROJETO = "https://pontosdevo.com.br"
 
 # ------------------------------------------------------------------
 # Configuração da página
 # ------------------------------------------------------------------
 st.set_page_config(
     page_title="Gerador de QR Code",
-    page_icon="🔳",
+    page_icon=str(Path(__file__).parent / "assets" / "favicon.png"),
     layout="wide",
 )
 
@@ -65,6 +72,12 @@ st.markdown(
             font-size: .8rem; padding: .2rem .6rem; border-radius: 999px;
             background: #F3F4F6; color: #374151; white-space: nowrap;
         }
+        .apoio {
+            margin-top: 1rem; padding: .9rem 1rem; border-radius: 12px;
+            background: #F5F3FF; border: 1px solid #E9E5FF;
+            font-size: .9rem; color: #4B5563; text-align: center;
+        }
+        .apoio strong { color: #4F46E5; }
         .destino {
             font-size: .85rem; color: #4B5563; text-align: center;
             word-break: break-all; margin: .5rem 0 .25rem;
@@ -338,6 +351,22 @@ def renderizar_preview() -> None:
         help="Vetorial: ideal para impressão, pode ser ampliado sem perder qualidade.",
     )
     st.caption("💡 Teste o QR Code com a câmera do celular antes de imprimir.")
+
+    if LINK_APOIO:
+        st.markdown(
+            "<div class='apoio'><strong>Gostou? Apoie o Pontos de Vó 💜</strong><br>"
+            "O gerador é gratuito. Toda contribuição é revertida para o "
+            f"<a href='{SITE_PROJETO}' target='_blank' rel='noopener'>Pontos de Vó</a>, "
+            "uma loja virtual que apoia pessoas idosas a comercializar suas peças "
+            "de artesanato e a empreender. Contribua com qualquer valor, se quiser.</div>",
+            unsafe_allow_html=True,
+        )
+        st.link_button(
+            "Apoiar o Pontos de Vó (opcional)",
+            LINK_APOIO,
+            icon=":material/favorite:",
+            width="stretch",
+        )
 
 
 with col_preview:
